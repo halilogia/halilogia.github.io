@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halil Emre</title>
+<meta name="description" content="Halil Emre — yapay zekâ destekli geliştirici araçları ve oyun araçları.">
+<meta property="og:title" content="Halil Emre">
+<meta property="og:description" content="Yapay zekâ destekli geliştirici araçları ve oyun araçları.">
+<meta property="og:image" content="assets/godot.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c2410c'/><text x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'>HE</text></svg>">
+<style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #78716c;
+  --line: #e7e5e4;
+  --accent: #c2410c;
+  --accent-ink: #ffffff;
+  --shot-bg: #f5f5f4;
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121110;
+    --surface: #1a1918;
+    --text: #f5f5f4;
+    --muted: #a8a29e;
+    --line: #292524;
+    --accent: #fb923c;
+    --accent-ink: #1c1917;
+    --shot-bg: #0c0a09;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+header { padding: 22px 0; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; }
+.brand { font-weight: 700; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav { display: flex; gap: 22px; color: var(--muted); font-size: 15px; }
+nav a:hover { color: var(--text); }
+
+.hero { padding: 72px 0 88px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+.avatar {
+  width: 168px; height: 168px; border-radius: 28px;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center;
+  font-size: 56px; font-weight: 700; letter-spacing: -0.02em;
+  object-fit: cover;
+}
+.role { color: var(--accent); font-weight: 600; font-size: 15px; }
+h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.1; letter-spacing: -0.025em; margin: 8px 0 16px; }
+.lead { color: var(--muted); font-size: 18px; max-width: 560px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 46px; padding: 0 20px; border-radius: 12px;
+  font-weight: 600; font-size: 15px;
+  border: 1px solid var(--line); background: var(--surface);
+  transition: border-color .15s, transform .15s;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn svg { width: 18px; height: 18px; }
+
+section h2 { font-size: 22px; letter-spacing: -0.01em; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden;
+  transition: border-color .15s, transform .2s;
+}
+.card:hover { border-color: var(--muted); transform: translateY(-2px); }
+.card.wide { grid-column: span 2; flex-direction: row; }
+.shot { background: var(--shot-bg); aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
+.card.wide .shot { flex: 0 0 34%; aspect-ratio: auto; height: 340px; border-bottom: 0; border-right: 1px solid var(--line); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card.wide .body { justify-content: center; padding: 32px; }
+.body h3 { font-size: 18px; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; }
+.body h3 svg { width: 18px; height: 18px; color: var(--muted); transition: color .15s, transform .15s; }
+.card:hover h3 svg { color: var(--accent); transform: translate(2px, -2px); }
+.body p { color: var(--muted); font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.tags span { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+
+.more { margin-top: 28px; text-align: center; }
+.more a { color: var(--muted); font-size: 15px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.more a:hover { color: var(--text); border-color: var(--muted); }
+
+.contact { margin: 96px 0 0; padding: 56px 0; border-top: 1px solid var(--line); text-align: center; }
+.contact h2 { margin-bottom: 20px; }
+.contact .actions { justify-content: center; margin-top: 0; }
+footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 760px) {
+  nav { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 64px; }
+  .avatar { width: 112px; height: 112px; border-radius: 22px; font-size: 38px; }
+  .lead { font-size: 17px; }
+  .grid { grid-template-columns: 1fr; }
+  .card.wide { grid-column: auto; flex-direction: column; }
+  .card.wide .shot { aspect-ratio: 16 / 10; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .card.wide .body { padding: 20px 22px 22px; }
+  .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Halil <span>Emre</span></a>
+    <nav>
+      <a href="#projeler">Projeler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <!-- Fotoğraf gelince: <img class="avatar" src="assets/me.webp" alt="Halil Emre"> -->
+    <div class="avatar" aria-hidden="true">HE</div>
+    <div>
+      <div class="role">Yapay zekâ araçları &amp; oyun geliştirme</div>
+      <h1>Halil Emre</h1>
+      <p class="lead">Godot ve Blender için yapay zekâ ajanları, geliştirici araçları ve oyun üretim hatları geliştiriyorum.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projeler">Projeler
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+        <a class="btn" href="https://github.com/halilogia" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeler">
+    <h2>Projeler</h2>
+    <div class="grid">
+      <a class="card wide" href="https://github.com/halilogia/Godot-AI-Sidebar" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/godot.webp" alt="Godot AI Sidebar editör paneli" loading="lazy" width="460" height="740"></div>
+        <div class="body">
+          <h3>Godot AI Sidebar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          <p>Godot 4 editörünün içinde çalışan yapay zekâ ajanı. Sahne ağacını okur, betikleri cerrahi olarak düzenler, her değişikliği editörün geri alma geçmişine yazar ve oyunu çalışırken inceler.</p>
+          <div class="tags"><span>Godot 4</span><span>GDScript</span><span>LLM ajanı</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://github.com/halilogia/Blender-Copilot" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/blender.webp" alt="Blender Copilot sohbet paneli" loading="lazy"></div>
+        <div class="body">
+          <h3>Blender Copilot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          <p>Blender 5.2 içinde yerel yapay zekâ ajanı. Model kurar, malzeme ve arazi üretir, bir görevin yaptığı her şeyi tek adımda geri alır.</p>
+          <div class="tags"><span>Python</span><span>Blender</span><span>843 birim testi</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://github.com/halilogia/GravityGuard" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/gravityguard.webp" alt="GravityGuard sızan API anahtarını engelliyor" loading="lazy"></div>
+        <div class="body">
+          <h3>GravityGuard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          <p>Kodlama ajanları için koruma katmanı. Sızan API anahtarını, susturulan testi ve sessiz hata yakalamayı dosya yazılmadan engeller.</p>
+          <div class="tags"><span>Claude Code</span><span>Güvenlik</span><span>~0,1 ms</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://github.com/halilogia/GraviTUI" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/gravitui.webp" alt="GraviTUI terminal uygulama merkezi" loading="lazy"></div>
+        <div class="body">
+          <h3>GraviTUI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          <p>Bağımlılıksız Python terminal arayüz çatısı. 24-bit renk, titremesiz çizim, yazılımla 3D rasterleştirme ve parçacık efektleri.</p>
+          <div class="tags"><span>Python</span><span>TUI</span><span>Sıfır bağımlılık</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://github.com/halilogia/Glbify" target="_blank" rel="noopener">
+        <div class="shot"><img src="assets/glbify.webp" alt="Glbify 3D model dönüştürücü" loading="lazy"></div>
+        <div class="body">
+          <h3>Glbify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></h3>
+          <p>Tarayıcıda çalışan 3D model dönüştürücü. FBX, OBJ, STL ve GLB dosyalarını önizler, dönüştürür ve DRACO ile küçültür.</p>
+          <div class="tags"><span>Three.js</span><span>Web</span><span>3D</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="more"><a href="https://github.com/halilogia?tab=repositories" target="_blank" rel="noopener">Tüm çalışmalar GitHub'da →</a></div>
+  </section>
+
+  <section class="contact" id="iletisim">
+    <h2>Birlikte çalışalım</h2>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/halilogia" target="_blank" rel="noopener">GitHub</a>
+      <!-- E-posta / Instagram / LinkedIn eklenecek -->
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Halil Emre</footer>
+</body>
+</html>
