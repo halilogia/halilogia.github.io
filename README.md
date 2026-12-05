@@ -2,6 +2,7 @@
 
 > **Personal portfolio showcasing AI-powered developer tools, game engine agents, and 3D/TUI utilities.**
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
 [![Live Site](https://img.shields.io/badge/Live-halilogia.github.io-c2410c?style=flat-square)](https://halilogia.github.io)
 [![HTML5](https://img.shields.io/badge/HTML5-Single%20File-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen?style=flat-square)](index.html)
@@ -56,4 +57,4 @@ python -m http.server 8000
 
 ## License
 
-No `LICENSE` file is currently included in this repository. All rights reserved by the author unless otherwise specified.
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for details.
